@@ -4,7 +4,7 @@
 
 - **Node.js** (with ESM support and `--experimental-test-coverage`; `@types/node` targets `^22.0.0`)
 - **npm** (`npm.cmd` on Windows PowerShell 5.1)
-- A GEDCOM 5.5 / 5.5.1 (`.ged`) export file
+- A GEDCOM 5.5 / 5.5.1 / 7.0 (`.ged`) export file (plain text; `.gedz` ZIP archives are not unpacked automatically)
 
 ## Installation
 

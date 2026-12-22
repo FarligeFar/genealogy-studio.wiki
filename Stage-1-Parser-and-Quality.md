@@ -1,6 +1,6 @@
 # Stage 1 — Core Parser, Model, Privacy & Quality Report
 
-Stage 1 establishes the TypeScript (Node.js ESM) foundation and produces `output/models/<privacy>/model.json` and `output/models/<privacy>/report.md` from a GEDCOM 5.5 / 5.5.1 (`.ged`) export.
+Stage 1 establishes the TypeScript (Node.js ESM) foundation and produces `output/models/<privacy>/model.json` and `output/models/<privacy>/report.md` from a GEDCOM 5.5 / 5.5.1 / 7.0 (`.ged`) export (plain text; `.gedz` archives, `SCHMA` definitions, and `FAMC.PEDI` are not unpacked explicitly).
 
 ## Capabilities
 

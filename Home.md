@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/wiki/FarligeFar/genealogy-studio/social-preview.png" alt="Genealogy Studio" width="760">
 </p>
 
-> Transform a raw **GEDCOM 5.5 / 5.5.1 (`.ged`)** family history export into normalized data and presentable, zero-dependency outputs through a 6-stage pipeline.
+> Transform a raw **GEDCOM 5.5 / 5.5.1 / 7.0 (`.ged`)** family history export into normalized data and presentable, zero-dependency outputs through a 6-stage pipeline.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-6b4c35.svg)](https://github.com/FarligeFar/genealogy-studio/blob/main/LICENSE)
 [![Runtime Deps: 0](https://img.shields.io/badge/runtime%20deps-0-4a6b82.svg)](#key-principles)
