@@ -37,6 +37,7 @@ npm test
 | `npm run stage2` | `tsc && node dist/src/book-cli.js` | Generate printable HTML family book |
 | `npm run stage3` | `tsc && node dist/src/charts-cli.js` | Generate vector SVG charts & HTML print wrappers |
 | `npm run stage4` | `tsc && node dist/src/site-cli.js` | Cache remote media & build interactive static website |
+| `npm run stage5` | `tsc && node dist/src/slides-cli.js` | Generate HTML5 slide decks & branch stories |
 | `npm run publish:site` | `tsc && node dist/src/publish-cli.js` | Package standalone deployable folder for a web host |
 
 ## Windows PowerShell Tips
@@ -61,6 +62,6 @@ output/
 ├── site/       # Stage 4: interactive static website
 ├── media/      # Stage 4: local cached media & manifest.json
 ├── publish/    # Stage 4: standalone web-host deploy packages
-├── slides/     # Stage 5: slide decks & branch stories (planned)
+├── slides/     # Stage 5: HTML5 slide decks & branch stories
 └── quality/    # Stage 6: data quality toolbox reports (planned)
 ```

@@ -7,7 +7,7 @@ genealogy-studio/
 ├── data/                  # Raw .ged exports (git-ignored except .gitkeep)
 ├── docs/
 │   ├── system.md          # Living system architecture reference
-│   └── stages/            # Stage release notes (stage-1.md .. stage-4.md)
+│   └── stages/            # Stage release notes (stage-1.md .. stage-5.md)
 ├── output/                # Generated artifacts grouped by stage (git-ignored)
 ├── src/
 │   ├── types.ts           # FamilyTreeModel & GEDCOM AST interfaces
@@ -31,7 +31,9 @@ genealogy-studio/
 │   ├── media/             # Stage 4: cache.ts (atomic resumable media cache)
 │   ├── site/              # Stage 4: data.ts, styles.ts, charts-client.ts, assets.ts, renderer.ts
 │   ├── site-cli.ts        # Stage 4 CLI entry point
-│   └── publish-cli.ts     # Standalone WWW publish packager
+│   ├── publish-cli.ts     # Standalone WWW publish packager
+│   ├── slides/            # Stage 5: planner.ts, styles.ts, renderer.ts
+│   └── slides-cli.ts      # Stage 5 CLI entry point
 └── test/
     ├── fixtures/
     │   └── synthetic.ts   # Synthetic GEDCOM fixtures (no private data)
