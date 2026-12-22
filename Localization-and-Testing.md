@@ -35,7 +35,7 @@ Suites follow **IEEE 829 specification headers** with `TS-...` / `TC-...` identi
 ### Current Test & Coverage Snapshot
 
 - **81 / 81 tests passing** across **15 IEEE 829 suites**
-- **94.99% lines** · **89.12% functions** · **78.38% branches**
+- **94.67% lines** · **88.34% functions** · **77.68% branches**
 
 ### Run Tests & Coverage
 

@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-6b4c35.svg)](https://github.com/FarligeFar/genealogy-studio/blob/main/LICENSE)
 [![Runtime Deps: 0](https://img.shields.io/badge/runtime%20deps-0-4a6b82.svg)](#key-principles)
 [![Tests: 81 passing](https://img.shields.io/badge/tests-81%20passing-2e7d32.svg)](Localization-and-Testing)
-[![Coverage: 94.99%](https://img.shields.io/badge/line%20coverage-94.99%25-2e7d32.svg)](Localization-and-Testing)
+[![Coverage: 94.67%](https://img.shields.io/badge/line%20coverage-94.67%25-2e7d32.svg)](Localization-and-Testing)
 [![Locales: EN / DA](https://img.shields.io/badge/locales-EN%20%7C%20DA-9b5a5a.svg)](Localization-and-Testing)
 
 ---

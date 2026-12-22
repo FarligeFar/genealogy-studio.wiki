@@ -1,14 +1,22 @@
 # Stage 5 — Slide Decks & Branch Stories
 
-Stage 5 transforms a validated Stage 1/4 `FamilyTreeModel` into zero-dependency, self-contained HTML5 **slide decks and branch stories** (`output/slides/`). Decks run directly from `file://` or HTTP with no build step, support keyboard/click/touch/hash navigation, include a slide overview grid, and print cleanly to landscape PDF (`@page { size: landscape; margin: 0; }`).
+Stage 5 transforms a validated Stage 1/4 `FamilyTreeModel` into zero-dependency, self-contained HTML5 **slide decks and branch stories** (`output/slides/`). Decks run directly from `file://` or HTTP with no build step, support keyboard/click/touch/hash navigation, include a slide overview grid and fullscreen mode, and print cleanly to landscape PDF (`@page { size: landscape; margin: 0; }`).
 
 ## Deck Modes (`--mode`)
 
 | Mode | Key Flag | Slides Included |
 | --- | --- | --- |
-| `branch` *(default with `--root`)* | `--root <id>` | Title slide (portrait + badges), embedded Stage 3 chart (`fan` default), generation story slides with Ahnentafel badges, deduplicated photo gallery slide(s), sources bibliography, colophon |
-| `couple` *(default with `--family`)* | `--family <id>` | Couple title slide with portraits & 7-state relationship badge, embedded Stage 3 `bowtie` chart, partner spotlight slides, shared timeline & children slide, family photo gallery slide(s), sources, colophon |
-| `highlights` *(default without flags)* | — | Title slide, tree stats & top surnames, optional focal chart (`pedigree` default), top-scored notable story slides, curated photo highlights, sources, colophon |
+| `branch` *(default with `--root`)* | `--root <id>` | Title slide (portrait + badges), embedded Stage 3 chart (`fan` default, poster header stripped), generation story slides (*Focus Person*, *Parents*, *Grandparents*, *Great-Grandparents*, *N× Great-Grandparents*) with Ahnentafel badges & clamped `2×2` cards, deduplicated photo gallery with relationship chips, optional sources, colophon |
+| `couple` *(default with `--family`)* | `--family <id>` | Couple title slide with portraits & 7-state relationship badge, embedded Stage 3 `bowtie` chart (header stripped), **combined couple slide** (both partners side-by-side above the **enriched shared timeline** & children), family photo gallery with relationship chips, optional sources, colophon |
+| `highlights` *(default without flags)* | — | Title slide, tree stats & top surnames, optional focal chart (`pedigree` default, header stripped), top-scored notable story slides with **top-right Family Score badge & legend**, curated photo highlights, optional sources, colophon |
+
+## Highlights & Refinements
+
+- **Enriched Shared Couple Timeline (`couple` mode):** Chronologically merges direct `FAM` events (`MARR`, `ENGA`, `MARC`, `DIV`, custom `EVEN`), shared residences/censuses (`RESI`/`CENS`, same year + normalized place), shared moves/emigrations (`EMIG`/`IMMI`/`MOVE`), children's births, applicable **Silver (25 yr) / Golden (50 yr) wedding anniversaries**, and partner deaths.
+- **Family Score Gamification (`highlights` mode):** Every featured story slide displays a top-right **`Family Score: N`** / **`Familiescore: N`** badge plus a compact legend:
+  - Birth date `+2` · Death date `+2` *(deceased without date = `0`)* · Unique children `+1` each · Events `+1` (max `5`) · Facts/attributes `+1` (max `3`) · Notes `+3` each · Photo `+4` (redacted living excluded).
+- **Canonical Photo Deduplication & Relationship Tags:** Merges MyHeritage inline `OBJE` clones sharing `_PHOTO_RIN` / `localFile` / `file` so all tagged people appear as chips (focal relationships sorted first), while hiding `_CUTOUT Y` duplicates in gallery slides and keeping them available for portraits.
+- **Clean Typography & Chart Framing:** Embedded Stage 3 SVGs strip duplicate `.chart-title`/`.chart-subtitle`/top-divider headers and crop `78px` from `viewBox` so charts render larger; compact cards clamp long facts cleanly with ellipsis; empty sources slides are omitted automatically.
 
 ## Interactive Viewer & Print-to-PDF
 
@@ -19,10 +27,8 @@ Stage 5 transforms a validated Stage 1/4 `FamilyTreeModel` into zero-dependency,
 
 ## Shared Reuse, Media & Security
 
-- Reuses `src/model-utils.ts`, `src/text.ts`, `src/i18n.ts`, `src/validator.ts`, Stage 2 `src/book/biography.ts`, Stage 3 `src/charts/` SVG renderers, and Stage 4 local media cache (`localFile ?? file`).
-- Excludes MyHeritage `_CUTOUT Y` duplicates from photo gallery slides while keeping them usable for portrait slots.
-- Enforces Stage 1 privacy parity (`full | redact | exclude`) and `http:` / `https:` URL sanitization.
-- Escapes all HTML text, attributes, and embedded JSON (`</script>` neutralized as `\u003c/script>`).
+- Reuses `src/model-utils.ts`, `src/text.ts`, `src/i18n.ts`, `src/validator.ts`, Stage 2 `src/book/biography.ts`, Stage 3 `src/charts/` SVG renderers, and Stage 4 `buildMediaOwnerIndex()` + local media cache (`localFile ?? file`).
+- Enforces Stage 1 privacy parity (`full | redact | exclude`), `http:` / `https:` URL sanitization, and escaped HTML/JSON (`</script>` neutralized as `\u003c/script>`).
 
 ## CLI Examples
 
@@ -33,7 +39,7 @@ npm.cmd run stage5 -- --mode highlights --lang en --theme classic
 # Branch story centered on an ancestor (Danish, modern theme, embedded fan chart)
 npm.cmd run stage5 -- --mode branch --root I1 --generations 4 --lang da --theme modern
 
-# Couple story from a family record (embedded bowtie chart)
+# Couple story from a family record (embedded bowtie chart + combined partner/timeline slide)
 npm.cmd run stage5 -- --mode couple --family F1 --lang en --theme mono
 ```
 
