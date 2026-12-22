@@ -1,7 +1,7 @@
 # Genealogy Studio
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FarligeFar/genealogy-studio/main/docs/assets/social-preview.png" alt="Genealogy Studio" width="760">
+  <img src="https://raw.githubusercontent.com/wiki/FarligeFar/genealogy-studio/social-preview.png" alt="Genealogy Studio" width="760">
 </p>
 
 > Transform a raw **GEDCOM 5.5 / 5.5.1 (`.ged`)** family history export into normalized data and presentable, zero-dependency outputs through a 6-stage pipeline.
