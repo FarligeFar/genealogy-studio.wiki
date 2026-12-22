@@ -31,11 +31,12 @@ Suites follow **IEEE 829 specification headers** with `TS-...` / `TC-...` identi
 | `test/media-cache.test.ts` | Stage 4 local media cache & manifest (loopback mock HTTP) |
 | `test/site.test.ts` | Stage 4 static site, XSS, i18n, media metadata & charts |
 | `test/slides.test.ts` | Stage 5 slide decks (`branch`/`couple`/`highlights`), privacy, cutout & XSS |
+| `test/quality-toolbox.test.ts` | Stage 6 data quality sniffers, localization, traceability, CSV/KPI UI & XSS |
 
 ### Current Test & Coverage Snapshot
 
-- **81 / 81 tests passing** across **15 IEEE 829 suites**
-- **94.67% lines** · **88.34% functions** · **77.68% branches**
+- **92 / 92 tests passing** across **16 IEEE 829 suites**
+- **94.99% lines** · **88.99% functions** · **77.94% branches**
 
 ### Run Tests & Coverage
 
@@ -47,6 +48,6 @@ node --test --experimental-test-coverage dist/test/*.test.js
 ## Project Conventions
 
 - **Zero runtime dependencies** (TypeScript + Node.js built-ins only).
-- **Stage isolation:** Shared helpers live in `src/`; stage-specific code lives in `src/<stage>/` (`book/`, `charts/`, `media/`, `site/`, and `slides/`).
+- **Stage isolation:** Shared helpers live in `src/`; stage-specific code lives in `src/<stage>/` (`book/`, `charts/`, `media/`, `site/`, `slides/`, and `quality/`).
 - **Consistent output paths:** Stage 1 models in `output/models/<privacy>/`; downstream outputs in `output/books/`, `output/charts/`, `output/site/`, `output/media/`, `output/publish/`, `output/slides/`, and `output/quality/`.
 - **Read-only source data:** Never modify or commit `data/*.ged` exports.
